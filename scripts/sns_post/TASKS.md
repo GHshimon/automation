@@ -19,7 +19,6 @@
 - [x] `agy usage --json` を確認 → 枠は「Gemini Models」1つだけ、プランの欄なし（契約の同期の不具合が続いている状態）
 - [x] Antigravity デスクトップアプリ 2.39.0 をインストール（署名・公証を確認）
 - [ ] アプリに douchi.shimon@gmail.com でログインし、プラン表示（Starter Quota か）と画像生成を確認（mon）
-- [ ] だめならフォーラムの Entitlement Desync スレッドに状況を投稿（下書きは Claude が用意）（mon）
 - [ ] ⏸ 12/10 17:50 Codex で再生成（`--model gpt-6-sol`）
 - [ ] 通った方法を asset_gen.py の既定にする
 
