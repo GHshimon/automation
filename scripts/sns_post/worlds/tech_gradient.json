@@ -3,13 +3,40 @@
   "name": "テック・グラデーション",
   "axis": "general",
   "description": "濃紺地に発光するグラデーションと格子",
-  "palette": {"base": "#0b0f2a", "ink": "#ffffff", "accent": "#00d4c8", "sub": "#5b6cff", "ratio": [65, 20, 10, 5], "tolerance_delta_e": 14},
-  "typography": {"display": "Noto Sans JP 900", "body": "Noto Sans JP 500", "latin": "JetBrains Mono 700"},
+  "palette": {
+    "base": "#0b0f2a",
+    "ink": "#ffffff",
+    "accent": "#00d4c8",
+    "sub": "#5b6cff",
+    "ratio": [
+      65,
+      20,
+      10,
+      5
+    ],
+    "tolerance_delta_e": 14
+  },
+  "typography": {
+    "display": "Noto Sans JP 900",
+    "body": "Noto Sans JP 500",
+    "latin": "JetBrains Mono 700"
+  },
   "composition": "発光グラデを角に、文字は左下。背景に細い格子",
-  "params": {"saturation": 4, "contrast": 5, "ornament": 3, "uniqueness": 2},
-  "fit": ["future"],
+  "params": {
+    "saturation": 4,
+    "contrast": 5,
+    "ornament": 3,
+    "uniqueness": 2
+  },
+  "fit": [
+    "future"
+  ],
   "texture": "glow, subtle noise",
   "imagery": "暗い画面、コードやノードの画面キャプチャ",
+  "image_treatment": "none",
   "prompt": "dark navy, glowing blue-cyan gradient, grid lines, tech",
-  "avoid": ["特定企業のブランドカラー再現"]
+  "image_prompt": "dark moody scene lit by blue and cyan screen glow, shallow depth of field, subtle bokeh",
+  "avoid": [
+    "特定企業のブランドカラー再現"
+  ]
 }

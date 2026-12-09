@@ -3,13 +3,40 @@
   "name": "ZINE・リソグラフ",
   "axis": "media",
   "description": "2色の重ね刷り、版ずれ、網点。手作り印刷の味",
-  "palette": {"base": "#f4f0e6", "ink": "#0062a8", "accent": "#ff48b0", "sub": "#ffe800", "ratio": [60, 25, 12, 3], "tolerance_delta_e": 14},
-  "typography": {"display": "Zen Kaku Gothic New 900", "body": "Zen Kaku Gothic New 500"},
+  "palette": {
+    "base": "#f4f0e6",
+    "ink": "#0062a8",
+    "accent": "#ff48b0",
+    "sub": "#ffe800",
+    "ratio": [
+      60,
+      25,
+      12,
+      3
+    ],
+    "tolerance_delta_e": 14
+  },
+  "typography": {
+    "display": "Zen Kaku Gothic New 900",
+    "body": "Zen Kaku Gothic New 500"
+  },
   "composition": "2版を少しずらして重ねる。網点で写真を置き換える",
-  "params": {"saturation": 4, "contrast": 3, "ornament": 3, "uniqueness": 4},
-  "fit": ["friendly", "aspire"],
+  "params": {
+    "saturation": 4,
+    "contrast": 3,
+    "ornament": 3,
+    "uniqueness": 4
+  },
+  "fit": [
+    "friendly",
+    "aspire"
+  ],
   "texture": "paper grain, halftone",
   "imagery": "網点化した写真、2色分解",
+  "image_treatment": "duotone",
   "prompt": "risograph zine print, two-color overprint, misregistration, halftone, fluorescent pink and blue",
-  "avoid": ["特定ZINE・出版社名"]
+  "image_prompt": "grainy photo with bold simple shapes, flat lighting, suitable for two-color halftone print, paper texture",
+  "avoid": [
+    "特定ZINE・出版社名"
+  ]
 }

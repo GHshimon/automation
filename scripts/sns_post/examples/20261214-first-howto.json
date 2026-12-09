@@ -7,31 +7,104 @@
   "pillar": "howto",
   "audience": "AIで画像を作り始めたが、毎回雰囲気が変わって困っている人",
   "platform": "instagram_feed",
-  "format": {"ratio": "4:5", "size": [1080, 1350], "safe_top_px": 120, "safe_bottom_px": 120},
-  "structure": {"pattern": "howto_steps", "slides": 7, "formula": "STEPS", "sendable_slide": 6},
+  "format": {
+    "ratio": "4:5",
+    "size": [
+      1080,
+      1350
+    ],
+    "safe_top_px": 120,
+    "safe_bottom_px": 120
+  },
+  "structure": {
+    "pattern": "howto_steps",
+    "slides": 7,
+    "formula": "STEPS",
+    "sendable_slide": 6
+  },
   "copy": {
     "hook_type": "number",
     "headline": "AI画像のぶれを止める3手順",
-    "text_budget": {"headline": 15, "body_per_slide": 60},
+    "text_budget": {
+      "headline": 15,
+      "body_per_slide": 60
+    },
     "slides": [
-      {"n": 1, "layout": "typo_headline", "title": "AI画像のぶれを止める3手順"},
-      {"n": 2, "layout": "photo_band", "title": "毎回ちがう絵になる理由", "body": "指示が毎回ちがう言葉で書かれているからです。"},
-      {"n": 3, "layout": "numbered_list", "title": "1. 世界観を1つ決める", "body": "色・書体・構図を書いたファイルを先に作ります。"},
-      {"n": 4, "layout": "numbered_list", "title": "2. 指示を部品に分ける", "body": "内容と雰囲気を分け、雰囲気の部分は毎回コピーします。"},
-      {"n": 5, "layout": "numbered_list", "title": "3. 機械でチェックする", "body": "色がパレット内か、文字が読めるかをスクリプトで確認します。"},
-      {"n": 6, "layout": "checklist", "title": "まとめ", "body": "決める→分ける→確かめる"},
-      {"n": 7, "layout": "typo_headline", "title": "保存して次の制作で試してね"}
+      {
+        "n": 1,
+        "layout": "typo_headline",
+        "title": "AI画像のぶれを止める3手順"
+      },
+      {
+        "n": 2,
+        "layout": "photo_band",
+        "title": "毎回ちがう絵になる理由",
+        "body": "指示が毎回ちがう言葉で書かれているからです。",
+        "asset": "assets/20261214-first-howto/slide-02.png",
+        "asset_brief": {
+          "subject": "a desk seen from directly above with six printed AI-generated images laid out in a grid, each with a different color mood and style, showing inconsistency; a hand pointing at them",
+          "kind": "photo",
+          "treatment": "world"
+        }
+      },
+      {
+        "n": 3,
+        "layout": "numbered_list",
+        "title": "1. 世界観を1つ決める",
+        "body": "色・書体・構図を書いたファイルを先に作ります。"
+      },
+      {
+        "n": 4,
+        "layout": "numbered_list",
+        "title": "2. 指示を部品に分ける",
+        "body": "内容と雰囲気を分け、雰囲気の部分は毎回コピーします。"
+      },
+      {
+        "n": 5,
+        "layout": "numbered_list",
+        "title": "3. 機械でチェックする",
+        "body": "色がパレット内か、文字が読めるかをスクリプトで確認します。"
+      },
+      {
+        "n": 6,
+        "layout": "checklist",
+        "title": "まとめ",
+        "body": "決める→分ける→確かめる"
+      },
+      {
+        "n": 7,
+        "layout": "typo_headline",
+        "title": "保存して次の制作で試してね"
+      }
     ],
-    "cta": {"action": "save", "text": "保存して次の制作で試してね"}
+    "cta": {
+      "action": "save",
+      "text": "保存して次の制作で試してね"
+    }
   },
-  "world": {"preset": "swiss_grid", "twist": [], "mascot": false},
+  "world": {
+    "preset": "swiss_grid",
+    "twist": [],
+    "mascot": false
+  },
   "caption": {
     "first_line": "保存して次の制作で試してね",
     "body": "AIで画像を作ると毎回雰囲気が変わる問題、3つの手順でかなり減らせます。",
-    "hashtags": ["生成AI", "AIアート", "ものづくり", "プロンプト"],
+    "hashtags": [
+      "生成AI",
+      "AIアート",
+      "ものづくり",
+      "プロンプト"
+    ],
     "ai_disclosure": "※画像の一部はAIで生成しています"
   },
   "schedule": "2026-12-14T20:00:00+09:00",
-  "kpi": ["saves", "sends", "profile_visits"],
-  "qa": {"result": "pending"}
+  "kpi": [
+    "saves",
+    "sends",
+    "profile_visits"
+  ],
+  "qa": {
+    "result": "pending"
+  }
 }

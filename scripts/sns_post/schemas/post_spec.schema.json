@@ -4,130 +4,425 @@
   "title": "投稿仕様（post_spec）",
   "description": "1投稿分の設計。工程（brief_parse→purpose_select→copy_draft→layout_select→taste_apply→asset_gen→render→qa_check→metrics）が順に埋めていく。status で今どこまで埋まったかを示す",
   "type": "object",
-  "required": ["id", "brand", "status", "purpose", "pillar", "platform", "format", "structure", "copy", "world"],
+  "required": [
+    "id",
+    "brand",
+    "status",
+    "purpose",
+    "pillar",
+    "platform",
+    "format",
+    "structure",
+    "copy",
+    "world"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": {"type": "string", "pattern": "^[0-9]{8}-[a-z0-9-]+$", "description": "YYYYMMDD-slug"},
-    "brand": {"type": "string", "description": "brands/<handle>/brand.json の handle"},
-    "status": {"enum": ["brief", "planned", "copy_done", "layout_done", "taste_done", "assets_done", "rendered", "qa_passed", "posted", "measured"]},
-    "brief": {"type": "string", "description": "人が書いた一言の依頼"},
-    "purpose": {"$ref": "#/$defs/purpose"},
-    "pillar": {"type": "string", "description": "brand.content_pillars[].id"},
-    "audience": {"type": "string"},
-    "platform": {"enum": ["instagram_feed", "instagram_reel", "instagram_story", "threads", "x"]},
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}-[a-z0-9-]+$",
+      "description": "YYYYMMDD-slug"
+    },
+    "brand": {
+      "type": "string",
+      "description": "brands/<handle>/brand.json の handle"
+    },
+    "status": {
+      "enum": [
+        "brief",
+        "planned",
+        "copy_done",
+        "layout_done",
+        "taste_done",
+        "assets_done",
+        "rendered",
+        "qa_passed",
+        "posted",
+        "measured"
+      ]
+    },
+    "brief": {
+      "type": "string",
+      "description": "人が書いた一言の依頼"
+    },
+    "purpose": {
+      "$ref": "#/$defs/purpose"
+    },
+    "pillar": {
+      "type": "string",
+      "description": "brand.content_pillars[].id"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "platform": {
+      "enum": [
+        "instagram_feed",
+        "instagram_reel",
+        "instagram_story",
+        "threads",
+        "x"
+      ]
+    },
     "format": {
       "type": "object",
-      "required": ["ratio", "size"],
+      "required": [
+        "ratio",
+        "size"
+      ],
       "additionalProperties": false,
       "properties": {
-        "ratio": {"enum": ["4:5", "1:1", "9:16", "3:4", "16:9"]},
-        "size": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
-        "safe_top_px": {"type": "integer", "minimum": 0},
-        "safe_bottom_px": {"type": "integer", "minimum": 0}
+        "ratio": {
+          "enum": [
+            "4:5",
+            "1:1",
+            "9:16",
+            "3:4",
+            "16:9"
+          ]
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "safe_top_px": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "safe_bottom_px": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "structure": {
       "type": "object",
-      "required": ["pattern", "slides"],
+      "required": [
+        "pattern",
+        "slides"
+      ],
       "additionalProperties": false,
       "properties": {
-        "pattern": {"enum": ["single", "howto_steps", "myth_bust", "comparison", "case_study", "roundup", "story"]},
-        "slides": {"type": "integer", "minimum": 1, "maximum": 20},
-        "formula": {"enum": ["PREP", "PAS", "AIDA", "BAB", "STEPS", "STORY"]},
-        "arc": {"type": "array", "items": {"type": "string"}},
-        "emotion": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 5}},
-        "sendable_slide": {"type": "integer", "minimum": 1, "description": "送りたくなる1枚の位置"}
+        "pattern": {
+          "enum": [
+            "single",
+            "howto_steps",
+            "myth_bust",
+            "comparison",
+            "case_study",
+            "roundup",
+            "story"
+          ]
+        },
+        "slides": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "formula": {
+          "enum": [
+            "PREP",
+            "PAS",
+            "AIDA",
+            "BAB",
+            "STEPS",
+            "STORY"
+          ]
+        },
+        "arc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "emotion": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "sendable_slide": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "送りたくなる1枚の位置"
+        }
       }
     },
     "copy": {
       "type": "object",
-      "required": ["hook_type", "headline", "cta"],
+      "required": [
+        "hook_type",
+        "headline",
+        "cta"
+      ],
       "additionalProperties": false,
       "properties": {
-        "hook_type": {"enum": ["number", "question", "conclusion_first", "myth", "unexpected_combo", "empathy", "before_after"]},
-        "headline": {"type": "string", "minLength": 1},
+        "hook_type": {
+          "enum": [
+            "number",
+            "question",
+            "conclusion_first",
+            "myth",
+            "unexpected_combo",
+            "empathy",
+            "before_after"
+          ]
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1
+        },
         "text_budget": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "headline": {"type": "integer", "minimum": 1},
-            "body_per_slide": {"type": "integer", "minimum": 1}
+            "headline": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "body_per_slide": {
+              "type": "integer",
+              "minimum": 1
+            }
           }
         },
         "slides": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["n", "layout"],
+            "required": [
+              "n",
+              "layout"
+            ],
             "additionalProperties": false,
             "properties": {
-              "n": {"type": "integer", "minimum": 1},
-              "layout": {"type": "string", "description": "図鑑の1枚型 id（typo_headline など）"},
-              "title": {"type": "string"},
-              "body": {"type": "string"},
-              "asset": {"type": "string", "description": "assets/ 以下の相対パス、または生成指示の id"}
+              "n": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "layout": {
+                "type": "string",
+                "description": "図鑑の1枚型 id（typo_headline など）"
+              },
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "asset": {
+                "type": "string",
+                "description": "assets/ 以下の相対パス、または生成指示の id"
+              },
+              "asset_brief": {
+                "type": "object",
+                "required": [
+                  "subject"
+                ],
+                "additionalProperties": false,
+                "description": "asset_gen 工程への依頼。subject から画像生成の指示文を組み立てる",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "description": "何を写すか（英語推奨）"
+                  },
+                  "kind": {
+                    "enum": [
+                      "photo",
+                      "illustration",
+                      "3d",
+                      "diagram"
+                    ],
+                    "default": "photo"
+                  },
+                  "treatment": {
+                    "enum": [
+                      "world",
+                      "none",
+                      "duotone",
+                      "tritone"
+                    ],
+                    "default": "world",
+                    "description": "生成後に世界観のパレットへ寄せる処理。world は worlds/<id>.json の image_treatment に従う"
+                  }
+                }
+              }
             }
           }
         },
         "cta": {
           "type": "object",
-          "required": ["action", "text"],
+          "required": [
+            "action",
+            "text"
+          ],
           "additionalProperties": false,
           "properties": {
-            "action": {"enum": ["save", "send", "comment", "follow", "profile", "link", "dm"]},
-            "text": {"type": "string"}
+            "action": {
+              "enum": [
+                "save",
+                "send",
+                "comment",
+                "follow",
+                "profile",
+                "link",
+                "dm"
+              ]
+            },
+            "text": {
+              "type": "string"
+            }
           }
         }
       }
     },
     "world": {
       "type": "object",
-      "required": ["preset"],
+      "required": [
+        "preset"
+      ],
       "additionalProperties": false,
       "properties": {
-        "preset": {"type": "string", "description": "worlds/<id>.json"},
-        "override": {"type": "object", "description": "palette / typography / params の部分上書き"},
+        "preset": {
+          "type": "string",
+          "description": "worlds/<id>.json"
+        },
+        "override": {
+          "type": "object",
+          "description": "palette / typography / params の部分上書き"
+        },
         "twist": {
           "type": "array",
           "maxItems": 2,
           "items": {
             "type": "object",
-            "required": ["id", "strength"],
+            "required": [
+              "id",
+              "strength"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": {"type": "string"},
-              "strength": {"type": "number", "minimum": 0, "maximum": 1},
-              "apply_to": {"type": "array", "items": {"type": "string"}}
+              "id": {
+                "type": "string"
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "apply_to": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
             }
           }
         },
-        "mascot": {"type": "boolean", "default": false}
+        "mascot": {
+          "type": "boolean",
+          "default": false
+        }
       }
     },
     "caption": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "first_line": {"type": "string"},
-        "body": {"type": "string"},
-        "hashtags": {"type": "array", "items": {"type": "string", "pattern": "^[^#\\s]+$"}, "uniqueItems": true},
-        "ai_disclosure": {"type": "string"}
+        "first_line": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "hashtags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^#\\s]+$"
+          },
+          "uniqueItems": true
+        },
+        "ai_disclosure": {
+          "type": "string"
+        }
       }
     },
-    "schedule": {"type": "string", "format": "date-time"},
-    "kpi": {"type": "array", "items": {"enum": ["reach", "saves", "sends", "comments", "likes", "profile_visits", "follows", "link_clicks", "watch_time"]}},
+    "schedule": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "reach",
+          "saves",
+          "sends",
+          "comments",
+          "likes",
+          "profile_visits",
+          "follows",
+          "link_clicks",
+          "watch_time"
+        ]
+      }
+    },
     "qa": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "checks": {"type": "array", "items": {"type": "string"}},
-        "result": {"enum": ["pending", "pass", "fail"]},
-        "notes": {"type": "array", "items": {"type": "string"}}
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "result": {
+          "enum": [
+            "pending",
+            "pass",
+            "fail"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
-    "metrics": {"type": "object", "description": "投稿後に取得した数値（kpi のキー→値）"}
+    "metrics": {
+      "type": "object",
+      "description": "投稿後に取得した数値（kpi のキー→値）"
+    }
   },
   "$defs": {
-    "purpose": {"enum": ["empathy", "trend", "worldview", "howto", "roundup", "data_trivia", "case_study", "testimonial", "behind_scenes", "new_product", "campaign", "recruit", "engagement", "ugc"]}
+    "purpose": {
+      "enum": [
+        "empathy",
+        "trend",
+        "worldview",
+        "howto",
+        "roundup",
+        "data_trivia",
+        "case_study",
+        "testimonial",
+        "behind_scenes",
+        "new_product",
+        "campaign",
+        "recruit",
+        "engagement",
+        "ugc"
+      ]
+    }
   }
 }

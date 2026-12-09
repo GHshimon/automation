@@ -3,13 +3,41 @@
   "name": "スイス・タイポグラフィ",
   "axis": "movement",
   "description": "厳格なグリッド、巨大な数字、赤一色。情報を整理整頓して見せる",
-  "palette": {"base": "#ffffff", "ink": "#111111", "accent": "#e4002b", "sub": "#d9d9d9", "ratio": [70, 22, 6, 2], "tolerance_delta_e": 10},
-  "typography": {"display": "Noto Sans JP 900", "body": "Noto Sans JP 500", "latin": "Inter 800"},
+  "palette": {
+    "base": "#ffffff",
+    "ink": "#111111",
+    "accent": "#e4002b",
+    "sub": "#d9d9d9",
+    "ratio": [
+      70,
+      22,
+      6,
+      2
+    ],
+    "tolerance_delta_e": 10
+  },
+  "typography": {
+    "display": "Noto Sans JP 900",
+    "body": "Noto Sans JP 500",
+    "latin": "Inter 800"
+  },
   "composition": "12分割グリッド。見出しは左揃え、巨大な番号を1つ。余白を広く取り、装飾は罫線のみ",
-  "params": {"saturation": 3, "contrast": 5, "ornament": 1, "uniqueness": 3},
-  "fit": ["trust"],
+  "params": {
+    "saturation": 3,
+    "contrast": 5,
+    "ornament": 1,
+    "uniqueness": 3
+  },
+  "fit": [
+    "trust"
+  ],
   "texture": "flat",
   "imagery": "切り抜き、白背景、真上からの物撮り",
+  "image_treatment": "duotone",
   "prompt": "Swiss international typographic style, strict grid, huge numerals, red black white, grotesk",
-  "avoid": ["特定デザイナー名", "既存ポスターの再現"]
+  "image_prompt": "clean minimal product-style photo, plain white or light gray background, top-down view, objects aligned to a grid, generous negative space, crisp shadows",
+  "avoid": [
+    "特定デザイナー名",
+    "既存ポスターの再現"
+  ]
 }

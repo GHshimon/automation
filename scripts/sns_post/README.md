@@ -23,6 +23,7 @@ brief_parse → purpose_select → copy_draft → layout_select → taste_apply 
 | `validate.py` | 描画前の検査。スキーマ＋brand との突き合わせ（世界観・目的・枚数・文字数・ハッシュタグ・NGワード・AI表記） |
 | `render.py` | render 工程。post_spec × 世界観 → 1枚ずつの PNG と一覧画像。骨格（`LAYOUTS`）と世界観の飾り（`DECOR`）を分けている。Chrome をヘッドレスで使う |
 | `qa.py` | 描画後の検査。安全領域・グリッド表示での切れ・はみ出し・文字の大きさ・コントラスト・パレット外の色 |
+| `asset_gen.py` | asset_gen 工程。`asset_brief` から世界観の `image_prompt` とブランドのNG（顔なし・文字なし等）を織り込んだ指示文を作り、生成画像を枠に切り抜いてパレットへ寄せる（duotone / tritone） |
 | `get_fonts.sh` | Noto Sans JP を `fonts/` に取得（任意。無ければ OS のフォントで描く） |
 
 目的・型・世界観の id は「SNS投稿デザイン図鑑」に合わせている。世界観は図鑑の49種のうち、brand で使うものだけを `worlds/` に置く。
@@ -35,12 +36,15 @@ python3 -m pip install -r requirements.txt
 python3 validate.py --all                      # 全ファイルを検査
 python3 validate.py examples/20261214-first-howto.json
 ./get_fonts.sh                                 # 任意
+python3 asset_gen.py plan examples/20261214-first-howto.json      # 画像の指示文を作る
+python3 asset_gen.py import examples/20261214-first-howto.json --slide 2 --file 生成した画像.png
 python3 render.py examples/20261214-first-howto.json   # → out/20261214-first-howto/
 python3 qa.py out/20261214-first-howto
-python3 -m unittest test_validate test_qa      # テスト（Chrome 不要）
+python3 -m unittest test_validate test_qa test_asset_gen   # テスト（Chrome 不要）
 ```
 
-`✗` はエラー（終了コード1）、`△` は警告。`qa.py --write-spec <spec>` で結果を post_spec の `qa` に書き戻し、合格なら status を `qa_passed` にする。
+`✗` はエラー（終了コード1）、`△` は警告。画像（`assets/`）と描画結果（`out/`）は git に入れない。`asset_gen.py` が指示文と元画像を `out/<id>/assets/` に残すので、同じ条件で作り直せる。
+`qa.py --write-spec <spec>` で結果を post_spec の `qa` に書き戻し、合格なら status を `qa_passed` にする。
 Chrome は Mac の標準の場所を自動で探す。別の場所なら `--chrome` か環境変数 `CHROME` で渡す。
 
 ### 世界観の差し替え
@@ -50,6 +54,6 @@ qa.py は世界観の定義そのものの不備も拾う（例: risograph の�
 
 ## 次にやること
 
-1. asset_gen: 2枚目の写真枠（いまは IMAGE の仮置き）を、世界観の `prompt` を使った画像生成で埋める
+1. 画像生成の接続先を決める（`asset_gen.py generate --provider openai` は OPENAI_API_KEY で動く。Canva などで作った画像は `import` で取り込む）
 2. copy_draft: brief から文章とスライド構成を作る工程をスクリプト化する
 3. 投稿後の数値を `metrics` に取り込み、brand の KPI と比べる

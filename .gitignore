@@ -13,3 +13,4 @@ scripts/ops_pulse/data/
 # sns_post の描画結果と取得フォント(get_fonts.sh で再取得可)
 scripts/sns_post/out/
 scripts/sns_post/fonts/*.woff2
+scripts/sns_post/assets/

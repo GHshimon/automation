@@ -109,8 +109,14 @@ def check_palette(png: Path, world: dict, max_off_ratio: float = 0.03) -> tuple[
 
     pal = world["palette"]
     colors = [pal[k] for k in ("base", "ink", "accent", "sub") if k in pal]
-    labs = [rgb_to_lab(hex_rgb(c)) for c in colors]
-    segs = [(labs[i], labs[j]) for i in range(len(labs)) for j in range(i, len(labs))]
+    rgbs = [hex_rgb(c) for c in colors]
+    # 色どうしの混色（グラデーション・文字のふち・2色化した写真）は RGB で混ざるので、RGB 上で補間した点を Lab に直して線分でつなぐ
+    pts = []
+    for i in range(len(rgbs)):
+        for j in range(i, len(rgbs)):
+            line = [rgb_to_lab(tuple(rgbs[i][k] + (rgbs[j][k] - rgbs[i][k]) * t / 10 for k in range(3))) for t in range(11)]
+            pts.append(line)
+    segs = [(line[t], line[t + 1]) for line in pts for t in range(10)]
     tol = pal.get("tolerance_delta_e", 12)
     im = Image.open(png).convert("RGB")
     im = im.resize((im.width // 4, im.height // 4))
