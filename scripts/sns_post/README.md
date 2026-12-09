@@ -12,6 +12,8 @@ brief_parse → purpose_select → copy_draft → layout_select → taste_apply 
 
 `post_spec.status` が今どの工程まで終わったかを示す（`brief` → `planned` → … → `qa_passed` → `posted` → `measured`）。
 
+タスクと進捗は [TASKS.md](TASKS.md) にまとめています。
+
 ## ファイル
 
 | パス | 中身 |
