@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brand.schema.json",
+  "title": "アカウント運用の設計図（brand）",
+  "description": "1アカウントにつき1つ。すべての post_spec はこれに従い、QAはここのNGルールと上限で検査する",
+  "type": "object",
+  "required": ["version", "account", "concept", "goals", "audience", "cadence", "content_pillars", "catalog_refs", "world", "format", "voice", "identity", "ng_rules", "qa_checks"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"type": "string"},
+    "status": {"type": "string"},
+    "account": {
+      "type": "object",
+      "required": ["platform", "handle", "type"],
+      "properties": {
+        "platform": {"enum": ["instagram", "threads", "x", "tiktok"]},
+        "handle": {"type": "string"},
+        "type": {"enum": ["personal", "business", "creator"]},
+        "state_at_start": {"type": "object"}
+      }
+    },
+    "concept": {
+      "type": "object",
+      "required": ["one_liner", "promise"],
+      "properties": {
+        "one_liner": {"type": "string"},
+        "name_meaning": {"type": "string"},
+        "promise": {"type": "string"}
+      }
+    },
+    "goals": {
+      "type": "object",
+      "required": ["primary", "kpi"],
+      "properties": {
+        "primary": {"type": "string"},
+        "secondary": {"type": "array", "items": {"type": "string"}},
+        "kpi": {"type": "object"},
+        "targets": {"type": "object"}
+      }
+    },
+    "audience": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": {"type": "string"},
+        "secondary": {"type": "string"},
+        "pain": {"type": "array", "items": {"type": "string"}},
+        "tone_to_them": {"type": "string"}
+      }
+    },
+    "cadence": {
+      "type": "object",
+      "required": ["feed_per_week"],
+      "properties": {
+        "feed_per_week": {"type": "integer", "minimum": 0},
+        "stories_per_week": {"type": "integer", "minimum": 0},
+        "reels_per_month": {"type": "integer", "minimum": 0},
+        "weekly_rotation": {"type": "object"},
+        "note": {"type": "string"}
+      }
+    },
+    "content_pillars": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "purposes", "share"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "name": {"type": "string"},
+          "purposes": {"type": "array", "items": {"type": "string"}},
+          "share": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "catalog_refs": {
+      "type": "object",
+      "required": ["purposes", "carousel_types"],
+      "properties": {
+        "source": {"type": "string"},
+        "purposes": {"type": "array", "items": {"type": "string"}},
+        "carousel_types": {"type": "array", "items": {"type": "string"}},
+        "single_layouts": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "world": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": {"type": "string"},
+        "accent": {"type": "array", "items": {"type": "string"}},
+        "rule": {"type": "string"},
+        "twist": {"type": "object"}
+      }
+    },
+    "format": {"type": "object"},
+    "voice": {
+      "type": "object",
+      "required": ["hashtags_max"],
+      "properties": {
+        "person": {"type": "string"},
+        "style": {"type": "string"},
+        "emoji_max": {"type": "integer", "minimum": 0},
+        "hashtags_max": {"type": "integer", "minimum": 0, "maximum": 30}
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": ["real_name", "face"],
+      "properties": {
+        "real_name": {"type": "boolean"},
+        "face": {"type": "boolean"},
+        "mascot": {"type": "object"}
+      }
+    },
+    "ng_rules": {
+      "type": "object",
+      "required": ["words"],
+      "properties": {
+        "words": {"type": "array", "items": {"type": "string"}},
+        "claims": {"type": "array", "items": {"type": "string"}},
+        "visual": {"type": "array", "items": {"type": "string"}},
+        "privacy": {"type": "array", "items": {"type": "string"}},
+        "ai_disclosure": {"type": "string"}
+      }
+    },
+    "qa_checks": {"type": "array", "items": {"type": "string"}}
+  }
+}

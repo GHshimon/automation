@@ -1,0 +1,87 @@
+{
+  "version": "0.2",
+  "status": "draft（目的は「AI×ものづくりの制作記録」案で仮置き。mon確認待ち）",
+  "account": {
+    "platform": "instagram",
+    "handle": "craft.tech365",
+    "type": "personal",
+    "state_at_start": {"date": "2026-12-09", "posts": 0, "followers": 0, "bio": "", "icon": "未設定"}
+  },
+  "concept": {
+    "one_liner": "AIとスクリプトで「つくる」を毎日ひとつ。制作の工程と道具を公開する記録帳",
+    "name_meaning": "craft（手仕事・ものづくり）× tech（AI・コード）× 365（毎日の継続）",
+    "promise": "見た人が、同じ道具・手順で自分でも1つ作れる"
+  },
+  "goals": {
+    "primary": "同じ関心を持つ人とつながる（保存・送信・コメントを通じてフォロー）",
+    "secondary": ["制作物と工程のポートフォリオ化", "AIスクリプト・パイプライン自体の検証場"],
+    "kpi": {
+      "per_post": ["saves", "sends", "profile_visits"],
+      "monthly": ["follows", "comments"],
+      "pipeline": ["minutes_per_post", "qa_first_pass_rate"]
+    },
+    "targets": {"note": "初回の数値目標はmonと決める（TBD）"}
+  },
+  "audience": {
+    "primary": "AIやプログラミングで何か作ってみたい初心者〜中級のクリエイター",
+    "secondary": "TouchDesigner・映像・デザインに興味がある人",
+    "pain": ["何から作ればいいか分からない", "AIの出力が毎回ばらつく", "作ったものを発信する時間がない"],
+    "tone_to_them": "隣の席で手元を見せる先輩"
+  },
+  "cadence": {
+    "feed_per_week": 3,
+    "stories_per_week": 5,
+    "reels_per_month": 2,
+    "note": "365は「毎日つくる」の意味。毎日はストーリーズ、フィードは週3から始め、工程が自動化できたら増やす",
+    "weekly_rotation": {
+      "mon": {"pillar": "howto", "purpose": "howto", "structure": "howto_steps"},
+      "wed": {"pillar": "process", "purpose": "behind_scenes", "structure": "story"},
+      "fri": {"pillar": "make", "purpose": "case_study", "structure": "case_study"}
+    }
+  },
+  "content_pillars": [
+    {"id": "make", "name": "今日つくったもの", "purposes": ["worldview", "case_study"], "share": 0.4},
+    {"id": "howto", "name": "作り方・プロンプト・スクリプト", "purposes": ["howto", "roundup"], "share": 0.35},
+    {"id": "process", "name": "工程の裏側・失敗と改善", "purposes": ["behind_scenes", "data_trivia"], "share": 0.25}
+  ],
+  "catalog_refs": {
+    "source": "https://claude.ai/artifact/UrhX7u11dGPYUhn98nRec9",
+    "purposes": ["worldview", "howto", "roundup", "data_trivia", "case_study", "behind_scenes", "engagement"],
+    "carousel_types": ["howto_steps", "case_study", "story", "myth_bust", "roundup"],
+    "single_layouts": ["typo_headline", "photo_band"]
+  },
+  "world": {
+    "primary": "swiss_grid",
+    "accent": ["risograph", "tech_gradient"],
+    "rule": "フィードの顔は primary で固定。accent は月1〜2本の実験枠でのみ使う",
+    "twist": {"allowed": true, "max_per_post": 2, "strength_max": 0.4}
+  },
+  "format": {
+    "feed": {"ratio": "4:5", "size": [1080, 1350], "grid_preview": "3:4", "safe_top_px": 120, "safe_bottom_px": 120},
+    "reels_story": {"ratio": "9:16", "size": [1080, 1920]},
+    "carousel_max_slides": 10
+  },
+  "voice": {
+    "person": "マスコットを作る場合はマスコットの一人称、作らない場合は「わたし」（TBD）",
+    "style": "です・ます。短く具体的。専門用語は一度だけ言い換えを添える",
+    "emoji_max": 2,
+    "hashtags_max": 5
+  },
+  "identity": {
+    "real_name": false,
+    "face": false,
+    "mascot": {
+      "status": "optional",
+      "note": "顔の代わりにアカウントの顔になるキャラクター。作る場合は character.json に外見・口調・NGを定義し、全投稿で固定する",
+      "use_in": ["cover", "story", "reel_intro"]
+    }
+  },
+  "ng_rules": {
+    "words": ["誰でも簡単に稼げる", "絶対", "100%", "神ツール", "放置で"],
+    "claims": ["収益・効果の誇大表現", "未検証の数字"],
+    "visual": ["実在の作家・スタジオ・ブランドの名前や画風の模倣", "他人の作品の無断使用", "本人の顔・手元以外の身体的特徴の写り込み"],
+    "privacy": ["本名・勤務先・居住地・最寄り駅を出さない", "画面キャプチャのユーザー名・メール・通知を隠す", "写真の位置情報(EXIF)を消す"],
+    "ai_disclosure": "AI生成画像を使った投稿はキャプション末尾に明記し、Instagramの「AI情報」ラベルを付ける"
+  },
+  "qa_checks": ["schema", "world_exists", "world_allowed", "purpose_allowed", "pillar_exists", "slides_max", "headline_budget", "hashtags_max", "ng_words", "ai_disclosure", "safe_zone", "contrast>=4.5", "palette_in_world"]
+}
