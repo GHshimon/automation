@@ -8,6 +8,8 @@ post_spec の copy.slides[].asset_brief から、世界観とブランドのNG�
         → 指示文を out/<id>/assets/slide-02.prompt.json に書き出して表示（どの画像生成AIにも渡せる）
     python3 asset_gen.py import examples/20261214-first-howto.json --slide 2 --file ~/Downloads/gen.png
         → 外で生成した画像を取り込み、切り抜き・パレット処理して spec の asset の場所へ保存
+    python3 asset_gen.py generate examples/20261214-first-howto.json --provider codex
+        → Codex CLI の画像生成（$imagegen、ChatGPT の利用枠を使う。API キー不要）で生成してそのまま取り込む
     python3 asset_gen.py generate examples/20261214-first-howto.json --provider openai
         → OPENAI_API_KEY があれば API で生成してそのまま取り込む
 
@@ -20,7 +22,10 @@ import argparse
 import base64
 import json
 import os
+import shutil
+import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -129,13 +134,46 @@ def generate_openai(prompt: str, aspect: str, dest: Path) -> Path:
     key = os.environ.get("OPENAI_API_KEY")
     if not key:
         sys.exit("OPENAI_API_KEY がありません。plan で指示文を出し、別の生成AIで作って import してください")
-    size = {"1:1": "1024x1024", "3:4": "1024x1536", "4:5": "1024x1536", "9:16": "1024x1536"}.get(aspect, "1536x1024")
+    size = GEN_SIZE.get(aspect, "1536x1024")
     body = json.dumps({"model": os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-1"), "prompt": prompt, "size": size, "n": 1}).encode()
     req = urllib.request.Request("https://api.openai.com/v1/images/generations", data=body,
                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=180) as r:
         data = json.load(r)
     dest.write_bytes(base64.b64decode(data["data"][0]["b64_json"]))
+    return dest
+
+
+GEN_SIZE = {"1:1": "1024x1024", "3:4": "1024x1536", "4:5": "1024x1536", "9:16": "1024x1536"}
+
+
+def codex_images_dir() -> Path:
+    return Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "generated_images"
+
+
+def list_images(d: Path) -> set[Path]:
+    return {p for p in d.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")} if d.exists() else set()
+
+
+def generate_codex(prompt: str, aspect: str, dest: Path, timeout: int = 600) -> Path:
+    """Codex CLI に $imagegen で生成させ、generated_images に増えた画像を dest にコピーする"""
+    codex = os.environ.get("CODEX_BIN") or shutil.which("codex")
+    if not codex:
+        sys.exit("codex コマンドが見つかりません。Codex CLI を入れるか CODEX_BIN で場所を指定してください")
+    out_dir = codex_images_dir()
+    before = list_images(out_dir)
+    started = time.time()
+    size = GEN_SIZE.get(aspect, "1536x1024")
+    instruction = (f"$imagegen Generate exactly one image, {size} pixels. Do not edit any files. "
+                   f"Image description: {prompt}")
+    r = subprocess.run([codex, "exec", "--skip-git-repo-check", instruction],
+                       capture_output=True, text=True, timeout=timeout)
+    new = [p for p in list_images(out_dir) - before if p.stat().st_mtime >= started - 1]
+    if not new:
+        sys.exit(f"Codex が画像を作れませんでした（終了コード {r.returncode}）\n{(r.stdout + r.stderr)[-800:]}")
+    newest = max(new, key=lambda p: p.stat().st_mtime)
+    dest = dest.with_suffix(newest.suffix)
+    shutil.copy2(newest, dest)
     return dest
 
 
@@ -150,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
     p_imp.add_argument("--file", type=Path, required=True)
     p_gen = sub.add_parser("generate", help="API で生成して取り込む")
     p_gen.add_argument("spec", type=Path)
-    p_gen.add_argument("--provider", choices=["openai"], default="openai")
+    p_gen.add_argument("--provider", choices=["codex", "openai"], default="codex")
     a = ap.parse_args(argv)
 
     spec = load_json(a.spec)
@@ -167,7 +205,8 @@ def main(argv: list[str] | None = None) -> int:
         if a.cmd == "plan":
             print(f"■ {s['n']}枚目（{req['aspect']}、処理: {req['treatment']}）\n{req['prompt']}\n")
         else:
-            raw = generate_openai(req["prompt"], req["aspect"], work / f"slide-{s['n']:02d}.generated.png")
+            gen = generate_codex if a.provider == "codex" else generate_openai
+            raw = gen(req["prompt"], req["aspect"], work / f"slide-{s['n']:02d}.generated.png")
             print(f"✓ {import_image(a.spec, s['n'], raw).relative_to(ROOT)}")
     return 0
 

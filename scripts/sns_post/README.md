@@ -54,6 +54,6 @@ qa.py は世界観の定義そのものの不備も拾う（例: risograph の�
 
 ## 次にやること
 
-1. 画像生成の接続先を決める（`asset_gen.py generate --provider openai` は OPENAI_API_KEY で動く。Canva などで作った画像は `import` で取り込む）
+1. 画像生成は `asset_gen.py generate --provider codex`（Mac の Codex CLI、ChatGPT の利用枠）を標準にする。`--provider openai` は OPENAI_API_KEY で動く。Canva などで作った画像は `import` で取り込む
 2. copy_draft: brief から文章とスライド構成を作る工程をスクリプト化する
 3. 投稿後の数値を `metrics` に取り込み、brand の KPI と比べる

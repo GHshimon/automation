@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
+import stat
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -50,6 +53,32 @@ class Treatment(unittest.TestCase):
         finally:
             p.unlink(missing_ok=True)
         self.assertEqual(msgs, [])
+
+
+class CodexProvider(unittest.TestCase):
+    """本物の codex の代わりに、generated_images へ画像を1枚置く偽コマンドで確かめる"""
+
+    def test_picks_new_image(self):
+        tmp = Path(tempfile.mkdtemp())
+        home = tmp / "codex_home"
+        (home / "generated_images" / "old").mkdir(parents=True)
+        Image.new("RGB", (8, 8)).save(home / "generated_images" / "old" / "old.png")
+        fake = tmp / "codex"
+        fake.write_text(
+            "#!/bin/sh\n"
+            f"mkdir -p '{home}/generated_images/run'\n"
+            f"python3 -c \"from PIL import Image; Image.new('RGB',(1536,1024),'white').save('{home}/generated_images/run/new.png')\"\n"
+        )
+        fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+        env = {"CODEX_HOME": str(home), "CODEX_BIN": str(fake)}
+        old = {k: os.environ.get(k) for k in env}
+        os.environ.update(env)
+        try:
+            out = asset_gen.generate_codex("a desk", "3:2", tmp / "gen.png")
+        finally:
+            for k, v in old.items():
+                os.environ.pop(k) if v is None else os.environ.__setitem__(k, v)
+        self.assertEqual(Image.open(out).size, (1536, 1024))
 
 
 if __name__ == "__main__":
