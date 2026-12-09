@@ -1,69 +1,168 @@
 {
-  "version": "0.2",
-  "status": "draft（目的は「AI×ものづくりの制作記録」案で仮置き。mon確認待ち）",
+  "version": "0.3",
+  "status": "目的確定（2026-12-09 mon: 作品ポートフォリオ）。数値目標は未定",
   "account": {
     "platform": "instagram",
     "handle": "craft.tech365",
     "type": "personal",
-    "state_at_start": {"date": "2026-12-09", "posts": 0, "followers": 0, "bio": "", "icon": "未設定"}
+    "state_at_start": {
+      "date": "2026-12-09",
+      "posts": 0,
+      "followers": 0,
+      "bio": "",
+      "icon": "未設定"
+    }
   },
   "concept": {
-    "one_liner": "AIとスクリプトで「つくる」を毎日ひとつ。制作の工程と道具を公開する記録帳",
+    "one_liner": "AIとテクノロジーでつくる映像・デザインの作品集",
     "name_meaning": "craft（手仕事・ものづくり）× tech（AI・コード）× 365（毎日の継続）",
-    "promise": "見た人が、同じ道具・手順で自分でも1つ作れる"
+    "promise": "見た人が、作風・できること・頼み方を1分で分かる"
   },
   "goals": {
-    "primary": "同じ関心を持つ人とつながる（保存・送信・コメントを通じてフォロー）",
-    "secondary": ["制作物と工程のポートフォリオ化", "AIスクリプト・パイプライン自体の検証場"],
+    "primary": "制作の依頼・問い合わせにつなげる（プロフィール訪問 → リンク・DM）",
+    "secondary": [
+      "実績の積み上げと作風の認知",
+      "AIスクリプト・パイプライン自体の検証場"
+    ],
     "kpi": {
-      "per_post": ["saves", "sends", "profile_visits"],
-      "monthly": ["follows", "comments"],
-      "pipeline": ["minutes_per_post", "qa_first_pass_rate"]
+      "per_post": [
+        "profile_visits",
+        "saves",
+        "sends"
+      ],
+      "monthly": [
+        "link_clicks",
+        "dm",
+        "follows"
+      ],
+      "pipeline": [
+        "minutes_per_post",
+        "qa_first_pass_rate"
+      ]
     },
-    "targets": {"note": "初回の数値目標はmonと決める（TBD）"}
+    "targets": {
+      "note": "初回の数値目標はmonと決める（TBD）"
+    }
   },
   "audience": {
-    "primary": "AIやプログラミングで何か作ってみたい初心者〜中級のクリエイター",
-    "secondary": "TouchDesigner・映像・デザインに興味がある人",
-    "pain": ["何から作ればいいか分からない", "AIの出力が毎回ばらつく", "作ったものを発信する時間がない"],
-    "tone_to_them": "隣の席で手元を見せる先輩"
+    "primary": "映像・デザイン・展示演出を外注したい企業・店舗・イベントの担当者",
+    "secondary": "一緒に制作できるクリエイター・エンジニア",
+    "pain": [
+      "誰に頼めばよいか、作風が合うか分からない",
+      "AIを使った表現で何ができるか分からない",
+      "費用感と進め方が見えない"
+    ],
+    "tone_to_them": "作品で語り、言葉は短く丁寧に"
   },
   "cadence": {
     "feed_per_week": 3,
     "stories_per_week": 5,
-    "reels_per_month": 2,
-    "note": "365は「毎日つくる」の意味。毎日はストーリーズ、フィードは週3から始め、工程が自動化できたら増やす",
+    "reels_per_month": 4,
+    "note": "作品は動画（リール）とカルーセルの両方で出す。365は「毎日つくる」の意味で、日々の制作はストーリーズに",
     "weekly_rotation": {
-      "mon": {"pillar": "howto", "purpose": "howto", "structure": "howto_steps"},
-      "wed": {"pillar": "process", "purpose": "behind_scenes", "structure": "story"},
-      "fri": {"pillar": "make", "purpose": "case_study", "structure": "case_study"}
+      "mon": {
+        "pillar": "works",
+        "purpose": "worldview",
+        "structure": "single"
+      },
+      "wed": {
+        "pillar": "process",
+        "purpose": "behind_scenes",
+        "structure": "story"
+      },
+      "fri": {
+        "pillar": "works",
+        "purpose": "case_study",
+        "structure": "case_study"
+      }
     }
   },
   "content_pillars": [
-    {"id": "make", "name": "今日つくったもの", "purposes": ["worldview", "case_study"], "share": 0.4},
-    {"id": "howto", "name": "作り方・プロンプト・スクリプト", "purposes": ["howto", "roundup"], "share": 0.35},
-    {"id": "process", "name": "工程の裏側・失敗と改善", "purposes": ["behind_scenes", "data_trivia"], "share": 0.25}
+    {
+      "id": "works",
+      "name": "作品（完成品）",
+      "purposes": [
+        "worldview",
+        "case_study"
+      ],
+      "share": 0.6
+    },
+    {
+      "id": "process",
+      "name": "メイキング・工程と道具",
+      "purposes": [
+        "behind_scenes",
+        "howto"
+      ],
+      "share": 0.25
+    },
+    {
+      "id": "services",
+      "name": "できること・依頼の流れ・声",
+      "purposes": [
+        "new_product",
+        "testimonial"
+      ],
+      "share": 0.15
+    }
   ],
   "catalog_refs": {
     "source": "https://claude.ai/artifact/UrhX7u11dGPYUhn98nRec9",
-    "purposes": ["worldview", "howto", "roundup", "data_trivia", "case_study", "behind_scenes", "engagement"],
-    "carousel_types": ["howto_steps", "case_study", "story", "myth_bust", "roundup"],
-    "single_layouts": ["typo_headline", "photo_band"]
+    "purposes": [
+      "worldview",
+      "case_study",
+      "behind_scenes",
+      "howto",
+      "new_product",
+      "testimonial"
+    ],
+    "carousel_types": [
+      "case_study",
+      "story",
+      "howto_steps",
+      "comparison"
+    ],
+    "single_layouts": [
+      "typo_headline",
+      "photo_band"
+    ]
   },
   "world": {
     "primary": "swiss_grid",
-    "accent": ["risograph", "tech_gradient"],
-    "rule": "フィードの顔は primary で固定。accent は月1〜2本の実験枠でのみ使う",
-    "twist": {"allowed": true, "max_per_post": 2, "strength_max": 0.4}
+    "accent": [
+      "risograph",
+      "tech_gradient"
+    ],
+    "rule": "枠・文字・表紙は primary で固定してグリッドをそろえる。作品そのものの画像・映像は加工しない（asset_brief.treatment は none）。accent は月1〜2本の実験枠",
+    "twist": {
+      "allowed": true,
+      "max_per_post": 2,
+      "strength_max": 0.4
+    }
   },
   "format": {
-    "feed": {"ratio": "4:5", "size": [1080, 1350], "grid_preview": "3:4", "safe_top_px": 120, "safe_bottom_px": 120},
-    "reels_story": {"ratio": "9:16", "size": [1080, 1920]},
+    "feed": {
+      "ratio": "4:5",
+      "size": [
+        1080,
+        1350
+      ],
+      "grid_preview": "3:4",
+      "safe_top_px": 120,
+      "safe_bottom_px": 120
+    },
+    "reels_story": {
+      "ratio": "9:16",
+      "size": [
+        1080,
+        1920
+      ]
+    },
     "carousel_max_slides": 10
   },
   "voice": {
     "person": "マスコットを作る場合はマスコットの一人称、作らない場合は「わたし」（TBD）",
-    "style": "です・ます。短く具体的。専門用語は一度だけ言い換えを添える",
+    "style": "です・ます。作品名・使った技術・制作期間を短く添える。誇張しない",
     "emoji_max": 2,
     "hashtags_max": 5
   },
@@ -73,15 +172,50 @@
     "mascot": {
       "status": "optional",
       "note": "顔の代わりにアカウントの顔になるキャラクター。作る場合は character.json に外見・口調・NGを定義し、全投稿で固定する",
-      "use_in": ["cover", "story", "reel_intro"]
+      "use_in": [
+        "cover",
+        "story",
+        "reel_intro"
+      ]
     }
   },
   "ng_rules": {
-    "words": ["誰でも簡単に稼げる", "絶対", "100%", "神ツール", "放置で"],
-    "claims": ["収益・効果の誇大表現", "未検証の数字"],
-    "visual": ["実在の作家・スタジオ・ブランドの名前や画風の模倣", "他人の作品の無断使用", "本人の顔・手元以外の身体的特徴の写り込み"],
-    "privacy": ["本名・勤務先・居住地・最寄り駅を出さない", "画面キャプチャのユーザー名・メール・通知を隠す", "写真の位置情報(EXIF)を消す"],
+    "words": [
+      "誰でも簡単に稼げる",
+      "絶対",
+      "100%",
+      "神ツール",
+      "放置で"
+    ],
+    "claims": [
+      "収益・効果の誇大表現",
+      "未検証の数字"
+    ],
+    "visual": [
+      "実在の作家・スタジオ・ブランドの名前や画風の模倣",
+      "他人の作品の無断使用",
+      "本人の顔・手元以外の身体的特徴の写り込み"
+    ],
+    "privacy": [
+      "本名・勤務先・居住地・最寄り駅を出さない",
+      "画面キャプチャのユーザー名・メール・通知を隠す",
+      "写真の位置情報(EXIF)を消す"
+    ],
     "ai_disclosure": "AI生成画像を使った投稿はキャプション末尾に明記し、Instagramの「AI情報」ラベルを付ける"
   },
-  "qa_checks": ["schema", "world_exists", "world_allowed", "purpose_allowed", "pillar_exists", "slides_max", "headline_budget", "hashtags_max", "ng_words", "ai_disclosure", "safe_zone", "contrast>=4.5", "palette_in_world"]
+  "qa_checks": [
+    "schema",
+    "world_exists",
+    "world_allowed",
+    "purpose_allowed",
+    "pillar_exists",
+    "slides_max",
+    "headline_budget",
+    "hashtags_max",
+    "ng_words",
+    "ai_disclosure",
+    "safe_zone",
+    "contrast>=4.5",
+    "palette_in_world"
+  ]
 }

@@ -4,7 +4,7 @@
   "status": "planned",
   "brief": "AIに画像を作らせるとき、毎回テイストがぶれない方法を紹介したい",
   "purpose": "howto",
-  "pillar": "howto",
+  "pillar": "process",
   "audience": "AIで画像を作り始めたが、毎回雰囲気が変わって困っている人",
   "platform": "instagram_feed",
   "format": {
