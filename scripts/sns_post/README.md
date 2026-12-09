@@ -37,6 +37,7 @@ python3 validate.py --all                      # 全ファイルを検査
 python3 validate.py examples/20261214-first-howto.json
 ./get_fonts.sh                                 # 任意
 python3 asset_gen.py plan examples/20261214-first-howto.json      # 画像の指示文を作る
+python3 asset_gen.py generate examples/20261214-first-howto.json --provider antigravity  # Mac の Antigravity CLI で生成
 python3 asset_gen.py generate examples/20261214-first-howto.json --provider codex --model gpt-6-sol  # Mac の Codex で生成
 python3 asset_gen.py import examples/20261214-first-howto.json --slide 2 --file 生成した画像.png  # 外で作った画像を取り込む
 python3 render.py examples/20261214-first-howto.json   # → out/20261214-first-howto/

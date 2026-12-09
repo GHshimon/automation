@@ -10,6 +10,8 @@ post_spec の copy.slides[].asset_brief から、世界観とブランドのNG�
         → 外で生成した画像を取り込み、切り抜き・パレット処理して spec の asset の場所へ保存
     python3 asset_gen.py generate examples/20261214-first-howto.json --provider codex
         → Codex CLI の画像生成（$imagegen、ChatGPT の利用枠を使う。API キー不要）で生成してそのまま取り込む
+    python3 asset_gen.py generate examples/20261214-first-howto.json --provider antigravity
+        → Antigravity CLI（agy）のエージェントに画像生成を頼み、指定の場所に保存させて取り込む
     python3 asset_gen.py generate examples/20261214-first-howto.json --provider openai
         → OPENAI_API_KEY があれば API で生成してそのまま取り込む
 
@@ -179,6 +181,38 @@ def generate_codex(prompt: str, aspect: str, dest: Path, timeout: int = 600, mod
     return dest
 
 
+def generate_antigravity(prompt: str, aspect: str, dest: Path, timeout: int = 900, model: str | None = None,
+                         allow_all: bool = False) -> Path:
+    """agy -p でエージェントに画像を1枚作らせ、作業用フォルダに保存させる。
+    書き込みの許可が無いとヘッドレスでは黙って拒否されるので、~/.gemini/antigravity-cli/settings.json の
+    permissions.allow で許すか、--allow-all（--dangerously-skip-permissions）を付ける。"""
+    agy = os.environ.get("AGY_BIN") or shutil.which("agy")
+    if not agy:
+        sys.exit("agy コマンドが見つかりません。Antigravity CLI を入れるか AGY_BIN で場所を指定してください")
+    work = dest.parent / f"{dest.stem}.agy"
+    work.mkdir(parents=True, exist_ok=True)
+    before = list_images(work)
+    started = time.time()
+    target = work / "image.png"
+    instruction = (
+        "Use your image generation tool to create exactly one image and save it as a PNG file at "
+        f"{target}. Aspect ratio {aspect}, as large as the tool allows. Do not create or edit any other files. "
+        f"When done, reply with only the saved file path.\n\nImage description: {prompt}")
+    model = model or os.environ.get("AGY_MODEL")
+    cmd = [agy, "-p", instruction, "--output-format", "json", "--print-timeout", f"{timeout // 60}m",
+           *(["--model", model] if model else []), *(["--dangerously-skip-permissions"] if allow_all else [])]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 60, cwd=work)
+    (work / "agy-output.json").write_text(r.stdout + "\n--- stderr ---\n" + r.stderr, encoding="utf-8")
+    new = [p for p in list_images(work) - before if p.stat().st_mtime >= started - 1]
+    if not new:
+        sys.exit(f"Antigravity が画像を保存しませんでした（終了コード {r.returncode}）。ログ: {work / 'agy-output.json'}\n"
+                 f"{(r.stdout + r.stderr)[-800:]}")
+    newest = max(new, key=lambda p: p.stat().st_mtime)
+    dest = dest.with_suffix(newest.suffix)
+    shutil.copy2(newest, dest)
+    return dest
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -190,8 +224,9 @@ def main(argv: list[str] | None = None) -> int:
     p_imp.add_argument("--file", type=Path, required=True)
     p_gen = sub.add_parser("generate", help="API で生成して取り込む")
     p_gen.add_argument("spec", type=Path)
-    p_gen.add_argument("--provider", choices=["codex", "openai"], default="codex")
-    p_gen.add_argument("--model", help="codex のモデル（省略時は環境変数 CODEX_MODEL、無ければ ~/.codex/config.toml の設定）")
+    p_gen.add_argument("--provider", choices=["codex", "antigravity", "openai"], default="codex")
+    p_gen.add_argument("--model", help="生成に使うモデル（codex は CODEX_MODEL、antigravity は AGY_MODEL でも指定可）")
+    p_gen.add_argument("--allow-all", action="store_true", help="antigravity: 確認なしで書き込みを許す（--dangerously-skip-permissions）")
     a = ap.parse_args(argv)
 
     spec = load_json(a.spec)
@@ -211,6 +246,8 @@ def main(argv: list[str] | None = None) -> int:
             dest = work / f"slide-{s['n']:02d}.generated.png"
             if a.provider == "codex":
                 raw = generate_codex(req["prompt"], req["aspect"], dest, model=a.model)
+            elif a.provider == "antigravity":
+                raw = generate_antigravity(req["prompt"], req["aspect"], dest, model=a.model, allow_all=a.allow_all)
             else:
                 raw = generate_openai(req["prompt"], req["aspect"], dest)
             print(f"✓ {import_image(a.spec, s['n'], raw).relative_to(ROOT)}")

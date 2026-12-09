@@ -81,5 +81,27 @@ class CodexProvider(unittest.TestCase):
         self.assertEqual(Image.open(out).size, (1536, 1024))
 
 
+class AntigravityProvider(unittest.TestCase):
+    """偽の agy が作業用フォルダの指定パスに画像を保存する場合"""
+
+    def test_saves_into_workdir(self):
+        tmp = Path(tempfile.mkdtemp())
+        fake = tmp / "agy"
+        fake.write_text(
+            "#!/bin/sh\n"
+            "python3 -c \"from PIL import Image; Image.new('RGB',(1536,1024),'white').save('image.png')\"\n"
+            "echo '{\\\"status\\\":\\\"SUCCESS\\\"}'\n"
+        )
+        fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+        old = os.environ.get("AGY_BIN")
+        os.environ["AGY_BIN"] = str(fake)
+        try:
+            out = asset_gen.generate_antigravity("a desk", "3:2", tmp / "gen.png")
+        finally:
+            os.environ.pop("AGY_BIN") if old is None else os.environ.__setitem__("AGY_BIN", old)
+        self.assertEqual(Image.open(out).size, (1536, 1024))
+        self.assertTrue((tmp / "gen.agy" / "agy-output.json").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
