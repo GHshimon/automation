@@ -11,6 +11,7 @@
   min_font        文字が 24px 以上（スマホで読める大きさ）
   contrast>=4.5   文字と背景のコントラスト比（大きい文字は 3.0 以上）
   palette_in_world 画像の色が世界観のパレット（とその混色）から外れていない
+  asset_missing   画像の依頼（asset_brief）がある枠に素材が入っている（常に実行）
 結果は out/<id>/qa_report.json に保存。終了コード: 0=合格、1=不合格。
 """
 
@@ -173,6 +174,10 @@ def run(out_dir: Path) -> dict:
             else:
                 report["errors"] += [f"{n}枚目: {m}" for m in msgs]
         report["slides"].append(slide)
+    # 画像の依頼があるのに素材が無い枠（仮の IMAGE 枠のまま）は不合格
+    for sl in spec["copy"].get("slides", []):
+        if sl.get("asset_brief") and not (sl.get("asset") and (ROOT / sl["asset"]).exists()):
+            report["errors"].append(f"asset_missing: {sl['n']}枚目の画像がまだ無い（asset_gen.py で用意する）")
     report["result"] = "pass" if not report["errors"] else "fail"
     (out_dir / "qa_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return report

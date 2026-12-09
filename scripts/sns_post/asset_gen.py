@@ -155,7 +155,7 @@ def list_images(d: Path) -> set[Path]:
     return {p for p in d.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")} if d.exists() else set()
 
 
-def generate_codex(prompt: str, aspect: str, dest: Path, timeout: int = 600) -> Path:
+def generate_codex(prompt: str, aspect: str, dest: Path, timeout: int = 600, model: str | None = None) -> Path:
     """Codex CLI に $imagegen で生成させ、generated_images に増えた画像を dest にコピーする"""
     codex = os.environ.get("CODEX_BIN") or shutil.which("codex")
     if not codex:
@@ -166,7 +166,9 @@ def generate_codex(prompt: str, aspect: str, dest: Path, timeout: int = 600) -> 
     size = GEN_SIZE.get(aspect, "1536x1024")
     instruction = (f"$imagegen Generate exactly one image, {size} pixels. Do not edit any files. "
                    f"Image description: {prompt}")
-    r = subprocess.run([codex, "exec", "--skip-git-repo-check", instruction],
+    model = model or os.environ.get("CODEX_MODEL")
+    cmd = [codex, "exec", "--skip-git-repo-check", *(["-m", model] if model else []), instruction]
+    r = subprocess.run(cmd,
                        capture_output=True, text=True, timeout=timeout)
     new = [p for p in list_images(out_dir) - before if p.stat().st_mtime >= started - 1]
     if not new:
@@ -189,6 +191,7 @@ def main(argv: list[str] | None = None) -> int:
     p_gen = sub.add_parser("generate", help="API で生成して取り込む")
     p_gen.add_argument("spec", type=Path)
     p_gen.add_argument("--provider", choices=["codex", "openai"], default="codex")
+    p_gen.add_argument("--model", help="codex のモデル（省略時は環境変数 CODEX_MODEL、無ければ ~/.codex/config.toml の設定）")
     a = ap.parse_args(argv)
 
     spec = load_json(a.spec)
@@ -205,8 +208,11 @@ def main(argv: list[str] | None = None) -> int:
         if a.cmd == "plan":
             print(f"■ {s['n']}枚目（{req['aspect']}、処理: {req['treatment']}）\n{req['prompt']}\n")
         else:
-            gen = generate_codex if a.provider == "codex" else generate_openai
-            raw = gen(req["prompt"], req["aspect"], work / f"slide-{s['n']:02d}.generated.png")
+            dest = work / f"slide-{s['n']:02d}.generated.png"
+            if a.provider == "codex":
+                raw = generate_codex(req["prompt"], req["aspect"], dest, model=a.model)
+            else:
+                raw = generate_openai(req["prompt"], req["aspect"], dest)
             print(f"✓ {import_image(a.spec, s['n'], raw).relative_to(ROOT)}")
     return 0
 
