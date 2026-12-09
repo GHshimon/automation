@@ -20,7 +20,10 @@ brief_parse → purpose_select → copy_draft → layout_select → taste_apply 
 | `worlds/<id>.json` | 世界観（テイスト）1つ分。パレット・書体・構図・パラメータ・画像生成プロンプト |
 | `examples/*.json` | `post_spec` の見本 |
 | `schemas/*.schema.json` | 上の3種の JSON Schema |
-| `validate.py` | スキーマ検査＋brand との突き合わせ（世界観・目的・枚数・文字数・ハッシュタグ・NGワード・AI表記） |
+| `validate.py` | 描画前の検査。スキーマ＋brand との突き合わせ（世界観・目的・枚数・文字数・ハッシュタグ・NGワード・AI表記） |
+| `render.py` | render 工程。post_spec × 世界観 → 1枚ずつの PNG と一覧画像。骨格（`LAYOUTS`）と世界観の飾り（`DECOR`）を分けている。Chrome をヘッドレスで使う |
+| `qa.py` | 描画後の検査。安全領域・グリッド表示での切れ・はみ出し・文字の大きさ・コントラスト・パレット外の色 |
+| `get_fonts.sh` | Noto Sans JP を `fonts/` に取得（任意。無ければ OS のフォントで描く） |
 
 目的・型・世界観の id は「SNS投稿デザイン図鑑」に合わせている。世界観は図鑑の49種のうち、brand で使うものだけを `worlds/` に置く。
 
@@ -31,13 +34,22 @@ cd scripts/sns_post
 python3 -m pip install -r requirements.txt
 python3 validate.py --all                      # 全ファイルを検査
 python3 validate.py examples/20261214-first-howto.json
-python3 -m unittest test_validate              # テスト
+./get_fonts.sh                                 # 任意
+python3 render.py examples/20261214-first-howto.json   # → out/20261214-first-howto/
+python3 qa.py out/20261214-first-howto
+python3 -m unittest test_validate test_qa      # テスト（Chrome 不要）
 ```
 
-`✗` はエラー（終了コード1）、`△` は警告。描画後の検査（安全領域・コントラスト・パレット内か）は render 工程を作るときに追加する。
+`✗` はエラー（終了コード1）、`△` は警告。`qa.py --write-spec <spec>` で結果を post_spec の `qa` に書き戻し、合格なら status を `qa_passed` にする。
+Chrome は Mac の標準の場所を自動で探す。別の場所なら `--chrome` か環境変数 `CHROME` で渡す。
+
+### 世界観の差し替え
+
+post_spec の `world.preset` を変えるだけで、同じ文章と骨格のまま見た目が変わる。新しい世界観は `worlds/<id>.json` を足し、必要なら `render.py` の `DECOR` に飾りの CSS を足す。
+qa.py は世界観の定義そのものの不備も拾う（例: risograph の文字色 `#0078bf` は背景とのコントラストが 4.16 で基準未満だったため `#0062a8` に修正した）。
 
 ## 次にやること
 
-1. 最初の1本（`examples/20261214-first-howto.json`）を、文章 → 画像 → 描画 → 検査まで手作業もまじえて通す
-2. うまくいった工程からスクリプト化する（taste_apply と render を最初の候補にする）
+1. asset_gen: 2枚目の写真枠（いまは IMAGE の仮置き）を、世界観の `prompt` を使った画像生成で埋める
+2. copy_draft: brief から文章とスライド構成を作る工程をスクリプト化する
 3. 投稿後の数値を `metrics` に取り込み、brand の KPI と比べる
