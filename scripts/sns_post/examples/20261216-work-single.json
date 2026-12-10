@@ -1,0 +1,67 @@
+{
+  "id": "20261216-work-single",
+  "brand": "craft.tech365",
+  "status": "planned",
+  "brief": "作品1点を、作品名・種類・年・使った道具だけ添えて見せる（型のサンプル。画像は仮）",
+  "purpose": "worldview",
+  "pillar": "works",
+  "audience": "映像・展示演出を外注したい企業・店舗の担当者",
+  "platform": "instagram_feed",
+  "format": {
+    "ratio": "4:5",
+    "size": [
+      1080,
+      1350
+    ],
+    "safe_top_px": 120,
+    "safe_bottom_px": 120
+  },
+  "structure": {
+    "pattern": "single",
+    "slides": 1
+  },
+  "copy": {
+    "hook_type": "visual",
+    "headline": "Light Facade",
+    "text_budget": {
+      "headline": 20,
+      "body_per_slide": 60
+    },
+    "slides": [
+      {
+        "n": 1,
+        "layout": "work_single",
+        "label": "Works 01",
+        "title": "Light Facade",
+        "meta": "プロジェクションマッピング / 2026 / TouchDesigner",
+        "asset": "assets/samples/light-facade.png"
+      }
+    ],
+    "cta": {
+      "action": "profile",
+      "text": "ほかの作品はプロフィールから"
+    }
+  },
+  "world": {
+    "preset": "swiss_grid",
+    "twist": [],
+    "mascot": false
+  },
+  "caption": {
+    "first_line": "Light Facade｜建物の壁に光の帯を走らせた作品です",
+    "body": "制作期間・使った技術・見どころを2〜3行で添えます。\n制作のご相談はDMへ。",
+    "hashtags": [
+      "プロジェクションマッピング",
+      "TouchDesigner",
+      "映像制作",
+      "作品"
+    ]
+  },
+  "kpi": [
+    "profile_visits",
+    "saves"
+  ],
+  "qa": {
+    "result": "pending"
+  }
+}

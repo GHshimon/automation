@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "status": "目的確定（2026-12-09 mon: 作品ポートフォリオ）。数値目標は未定",
   "account": {
     "platform": "instagram",
@@ -11,6 +11,22 @@
       "followers": 0,
       "bio": "",
       "icon": "未設定"
+    }
+  },
+  "profile": {
+    "status": "案（2026-12-10）。mon の確認後に Instagram へ反映",
+    "name": "craft.tech365｜AI×映像・デザイン",
+    "category": "デジタルクリエイター",
+    "bio": [
+      "AIとコードでつくる映像・デザインの作品集",
+      "プロジェクションマッピング／TouchDesigner／AIビジュアル",
+      "展示・店舗・イベントの演出、ご相談はDMへ"
+    ],
+    "link": "",
+    "icon": {
+      "variant": "mark_red",
+      "mark": "ct",
+      "sub": "365"
     }
   },
   "concept": {

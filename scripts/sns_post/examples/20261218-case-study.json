@@ -1,0 +1,134 @@
+{
+  "id": "20261218-case-study",
+  "brand": "craft.tech365",
+  "status": "planned",
+  "brief": "依頼を受けて作った事例を、課題→作ったもの→技術→結果→依頼の入口の順で見せる（型のサンプル。内容と画像は仮）",
+  "purpose": "case_study",
+  "pillar": "works",
+  "audience": "映像・展示演出を外注したい企業・店舗の担当者",
+  "platform": "instagram_feed",
+  "format": {
+    "ratio": "4:5",
+    "size": [
+      1080,
+      1350
+    ],
+    "safe_top_px": 120,
+    "safe_bottom_px": 120
+  },
+  "structure": {
+    "pattern": "case_study",
+    "slides": 7,
+    "formula": "BAB",
+    "arc": [
+      "表紙",
+      "課題",
+      "作ったもの",
+      "技術",
+      "進め方",
+      "結果",
+      "依頼"
+    ],
+    "sendable_slide": 6
+  },
+  "copy": {
+    "hook_type": "visual",
+    "headline": "店舗の壁を光の看板にした話",
+    "text_budget": {
+      "headline": 20,
+      "body_per_slide": 60
+    },
+    "slides": [
+      {
+        "n": 1,
+        "layout": "case_cover",
+        "label": "Case 01",
+        "title": "店舗の壁を\n光の看板にした話",
+        "body": "カフェの外壁 / 2026",
+        "asset": "assets/samples/light-facade.png"
+      },
+      {
+        "n": 2,
+        "layout": "case_point",
+        "label": "課題",
+        "title": "夜になると\n店が目に入らない",
+        "body": "通りが暗く、看板だけでは前を通る人に気づいてもらえませんでした。"
+      },
+      {
+        "n": 3,
+        "layout": "case_point",
+        "label": "作ったもの",
+        "title": "外壁に映す\n15秒のループ映像",
+        "body": "季節のメニューに合わせて色が変わる光の帯を、壁の形に合わせて映しました。",
+        "asset": "assets/samples/light-facade.png"
+      },
+      {
+        "n": 4,
+        "layout": "tag_list",
+        "label": "使った技術",
+        "title": "道具と役割",
+        "items": [
+          "TouchDesigner",
+          "プロジェクター1台",
+          "AI画像生成（下絵）",
+          "Python"
+        ],
+        "body": "下絵はAIで出し、仕上げは手で整えています。"
+      },
+      {
+        "n": 5,
+        "layout": "case_point",
+        "label": "進め方",
+        "title": "相談から\n設置まで3週間",
+        "body": "現地確認→試写→本番の3段階。試写で明るさと角度を決めました。"
+      },
+      {
+        "n": 6,
+        "layout": "stat_result",
+        "label": "結果",
+        "stat": "3週間",
+        "title": "相談から本番まで",
+        "body": "数字は例です。実際の事例では、確かめた数字だけを載せます。"
+      },
+      {
+        "n": 7,
+        "layout": "cta_contact",
+        "title": "制作のご相談",
+        "items": [
+          "店舗・イベントの映像演出",
+          "プロジェクションマッピング",
+          "AIを使ったビジュアル制作"
+        ],
+        "body": "内容が決まっていなくても、DMで気軽にどうぞ"
+      }
+    ],
+    "cta": {
+      "action": "dm",
+      "text": "制作のご相談はDMへ"
+    }
+  },
+  "world": {
+    "preset": "swiss_grid",
+    "twist": [],
+    "mascot": false
+  },
+  "caption": {
+    "first_line": "店舗の壁を光の看板にした事例です（サンプル）",
+    "body": "課題・作ったもの・使った技術・結果を7枚にまとめました。\n制作のご相談はDMへ。",
+    "hashtags": [
+      "制作事例",
+      "プロジェクションマッピング",
+      "映像制作",
+      "TouchDesigner"
+    ],
+    "ai_disclosure": "※下絵の一部にAI画像生成を使っています"
+  },
+  "kpi": [
+    "profile_visits",
+    "saves",
+    "sends"
+  ],
+  "qa": {
+    "result": "pending"
+  }
+}
