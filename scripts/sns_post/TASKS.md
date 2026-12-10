@@ -18,7 +18,7 @@
 - [x] Antigravity で通る条件を探す → このアカウントでは9月から一度も通っていない（agy 1.5.27 でも 500）。モデル・縦横比・指示文を変えても同じで、原因は Google 側のアカウント／プランの状態とみられる
 - [x] `agy usage --json` を確認 → 枠は「Gemini Models」1つだけ、プランの欄なし（契約の同期の不具合が続いている状態）
 - [x] Antigravity デスクトップアプリ 2.39.0 をインストール（署名・公証を確認）
-- [ ] アプリに douchi.shimon@gmail.com でログインし、プラン表示（Starter Quota か）と画像生成を確認（mon）
+- [ ] アプリに mon のGoogleアカウントでログインし、プラン表示（Starter Quota か）と画像生成を確認（mon）
 - [x] Codex で生成（`--model gpt-6-sol`、1536×1024）→ 取り込み・描画・検査まで合格（12/10 19:32）
 - [x] 通った方法を asset_gen.py の既定にする（`--provider codex` が既定）
 
