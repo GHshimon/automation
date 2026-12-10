@@ -34,7 +34,9 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "variant": {"enum": ["mark_red", "mark_white"]},
+            "variant": {"enum": ["mark_red", "mark_white", "file"], "description": "file は用意済みの画像（file）を使う"},
+            "file": {"type": "string", "description": "variant が file のときの画像（scripts/sns_post からの相対パス）"},
+            "note": {"type": "string"},
             "mark": {"type": "string", "description": "アイコンの文字（例: ct）"},
             "sub": {"type": "string", "description": "アイコンの小さな添え字（例: 365）"}
           }

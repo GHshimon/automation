@@ -66,7 +66,7 @@ def grid_tile(png: Path, w: int) -> Image.Image:
 
 
 def preview_html(prof: dict, handle: str, icon_png: Path, pal: dict, font_dir: Path, width: int, height: int) -> str:
-    bio = "".join(f"<div>{esc(line)}</div>" for line in prof["bio"])
+    bio = "".join(f"<div>{esc(line) or '&nbsp;'}</div>" for line in prof["bio"])
     link = f'<div class="link">{esc(prof["link"])}</div>' if prof.get("link") else '<div class="link muted">（リンク未設定）</div>'
     cat = f'<div class="cat">{esc(prof["category"])}</div>' if prof.get("category") else ""
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{font_faces(font_dir)}
@@ -131,7 +131,8 @@ def main(argv: list[str] | None = None) -> int:
 
     # プロフィール画面 + グリッド
     head_h = 760
-    shoot(chrome, preview_html(prof, brand["account"]["handle"], out / f"icon-{chosen}.png", pal, font_dir, 1080, head_h),
+    icon_png = ROOT / icon["file"] if chosen == "file" and icon.get("file") else out / f"icon-{chosen}.png"
+    shoot(chrome, preview_html(prof, brand["account"]["handle"], icon_png, pal, font_dir, 1080, head_h),
           out / "profile-head.png", (1080, head_h))
     tile_w, gap = 358, 3
     tiles = [grid_tile(d / "slide-01.png", tile_w) for d in a.grid if (d / "slide-01.png").exists()]
