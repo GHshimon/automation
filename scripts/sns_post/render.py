@@ -105,12 +105,16 @@ def l_typo_headline(s: dict, ctx: dict) -> str:
 <h1 class="h-xl" data-qa="text">{esc(s.get('title'))}</h1>{body}</div>"""
 
 
-def l_photo_band(s: dict, ctx: dict) -> str:
+def img_tag(s: dict, cls: str = "photo") -> str:
+    """素材があれば <img>、無ければ仮の IMAGE 枠（qa.py の asset_missing で不合格になる）"""
     asset = s.get("asset")
     if asset and (ROOT / asset).exists():
-        img = f'<img class="photo" src="{(ROOT / asset).resolve().as_uri()}" alt="">'
-    else:
-        img = '<div class="photo placeholder"><span>IMAGE</span></div>'
+        return f'<img class="{cls}" src="{(ROOT / asset).resolve().as_uri()}" alt="">'
+    return f'<div class="{cls} placeholder"><span>IMAGE</span></div>'
+
+
+def l_photo_band(s: dict, ctx: dict) -> str:
+    img = img_tag(s)
     return f"""<div class="band-photo">{img}</div>
 <div class="band"><h2 class="h-l" data-qa="text">{esc(s.get('title'))}</h2>
 <p class="body" data-qa="text">{esc(s.get('body'))}</p></div>"""
@@ -133,12 +137,84 @@ def l_checklist(s: dict, ctx: dict) -> str:
 <ul class="checks">{lis}</ul></div>"""
 
 
+# ---- 作品ポートフォリオ用（works 柱）: 作品画像は加工せず、枠と文字だけ世界観でそろえる ----
+
+def l_work_single(s: dict, ctx: dict) -> str:
+    """作品1枚見せ。作品は切り取らず枠に収める（object-fit: contain）"""
+    meta = f'<p class="small" data-qa="text">{esc(s.get("meta"))}</p>' if s.get("meta") else ""
+    return f"""<div class="work-frame">{img_tag(s, "work")}</div>
+<div class="work-cap"><div class="kicker" data-qa="text">{esc(s.get('label') or ctx['kicker'])}</div>
+<h2 class="h-m" data-qa="text">{esc(s.get('title'))}</h2>{meta}</div>"""
+
+
+def l_case_cover(s: dict, ctx: dict) -> str:
+    """制作事例の表紙。上に作品、下に事例番号と題名"""
+    body = f'<p class="body-s" data-qa="text">{esc(s.get("body"))}</p>' if s.get("body") else ""
+    return f"""<div class="band-photo tall">{img_tag(s)}</div>
+<div class="band"><div class="kicker accent" data-qa="text">{esc(s.get('label') or 'Case')}</div>
+<h1 class="h-l" data-qa="text">{esc(s.get('title'))}</h1>{body}</div>"""
+
+
+def l_case_point(s: dict, ctx: dict) -> str:
+    """事例の1項目（課題・作ったもの など）。画像があれば上に枠で置く"""
+    pic = f'<div class="point-photo">{img_tag(s, "work")}</div>' if s.get("asset") or s.get("asset_brief") else ""
+    return f"""{pic}<div class="stack{' tight' if pic else ''}">
+<div class="label" data-qa="text">{esc(s.get('label'))}</div><div class="rule"></div>
+<h2 class="h-l" data-qa="text">{esc(s.get('title'))}</h2>
+<p class="body" data-qa="text">{esc(s.get('body'))}</p></div>"""
+
+
+def l_tag_list(s: dict, ctx: dict) -> str:
+    """使った技術・道具をタグで並べる"""
+    tags = "".join(f'<li data-qa="text">{esc(t)}</li>' for t in s.get("items", []))
+    body = f'<p class="body" data-qa="text">{esc(s.get("body"))}</p>' if s.get("body") else ""
+    return f"""<div class="stack">
+<div class="label" data-qa="text">{esc(s.get('label'))}</div><div class="rule"></div>
+<h2 class="h-l" data-qa="text">{esc(s.get('title'))}</h2>
+<ul class="tags">{tags}</ul>{body}</div>"""
+
+
+def l_stat_result(s: dict, ctx: dict) -> str:
+    """結果を大きな数字1つで見せる（検証済みの数字だけ）"""
+    stat = f'<div class="stat" data-qa="text">{esc(s.get("stat"))}</div>' if s.get("stat") else ""
+    return f"""<div class="stack">
+<div class="label" data-qa="text">{esc(s.get('label'))}</div><div class="rule"></div>{stat}
+<h2 class="h-l" data-qa="text">{esc(s.get('title'))}</h2>
+<p class="body" data-qa="text">{esc(s.get('body'))}</p></div>"""
+
+
+def l_cta_contact(s: dict, ctx: dict) -> str:
+    """最後の1枚: 依頼の入口。できることを並べ、DM へ誘導"""
+    lis = "".join(f'<li data-qa="text"><i class="box"></i>{esc(i)}</li>' for i in s.get("items", []))
+    return f"""<div class="stack">
+<h2 class="h-l" data-qa="text">{esc(s.get('title'))}</h2><div class="rule"></div>
+<ul class="checks small">{lis}</ul>
+<p class="lead strong" data-qa="text">{esc(s.get('body'))}</p></div>"""
+
+
+def l_reel_cover(s: dict, ctx: dict) -> str:
+    """リール表紙（9:16）。背景は動画の1コマをそのまま、文字は白い板に載せて中央 3:4 に収める"""
+    meta = f'<p class="small" data-qa="text">{esc(s.get("meta"))}</p>' if s.get("meta") else ""
+    return f"""<div class="reel-bg">{img_tag(s)}</div>
+<div class="reel-panel"><div class="kicker accent" data-qa="text">{esc(s.get('label') or ctx['kicker'])}</div>
+<h1 class="h-l" data-qa="text">{esc(s.get('title'))}</h1>{meta}</div>"""
+
+
 LAYOUTS = {
     "typo_headline": l_typo_headline,
     "photo_band": l_photo_band,
     "numbered_list": l_numbered_list,
     "checklist": l_checklist,
+    "work_single": l_work_single,
+    "case_cover": l_case_cover,
+    "case_point": l_case_point,
+    "tag_list": l_tag_list,
+    "stat_result": l_stat_result,
+    "cta_contact": l_cta_contact,
+    "reel_cover": l_reel_cover,
 }
+# 作品・写真が主役のレイアウト。qa.py はこれらのパレット外れを警告にとどめる（作品の色は変えない）
+PHOTO_LAYOUTS = {"photo_band", "work_single", "case_cover", "reel_cover"}
 
 BASE_CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
@@ -171,6 +247,27 @@ h1,h2,.lead,.body,.checks{word-break:auto-phrase;overflow-wrap:anywhere}
 .box{width:64px;height:64px;border:8px solid var(--accent);flex:none}
 .meta{display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--latin-font);
   font-weight:700;font-size:26px;letter-spacing:.06em;margin-top:auto;padding-top:24px}
+.h-m{font-family:var(--display-font);font-weight:var(--display-weight);font-size:60px;line-height:1.25}
+.small{font-size:30px;line-height:1.5;font-weight:500}
+.body-s{font-size:36px;line-height:1.6}
+.kicker.accent,.label{color:var(--accent)}
+.label{font-family:var(--display-font);font-weight:var(--display-weight);font-size:40px;letter-spacing:.08em}
+.stack.tight{flex:none;gap:24px;padding-top:36px}
+.work-frame{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 0 32px}
+.work{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.work.placeholder{width:100%;height:100%}
+.work-cap{display:flex;flex-direction:column;gap:14px;padding-bottom:28px}
+.band-photo.tall{height:calc(var(--h) * .6)}
+.point-photo{height:440px;display:flex;align-items:center;justify-content:center;background:var(--sub)}
+.point-photo .work{max-height:440px}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:20px}
+.tags li{font-family:var(--latin-font);font-weight:700;font-size:38px;padding:14px 26px;border:4px solid var(--ink);line-height:1.1}
+.stat{font-family:var(--latin-font);font-weight:900;font-size:220px;line-height:.9;color:var(--accent);letter-spacing:-.02em}
+.checks.small{font-size:46px;gap:26px}
+.checks.small .box{width:48px;height:48px;border-width:7px}
+.lead.strong{font-weight:700}
+.reel-bg{position:absolute;inset:calc(-1 * var(--safe-top)) calc(-1 * var(--side)) calc(-1 * var(--safe-bottom));z-index:0}
+.reel-panel{position:relative;z-index:1;margin:auto 0;background:var(--base);padding:48px 52px;display:flex;flex-direction:column;gap:22px}
 """
 
 # ---- 世界観ごとの飾り: 骨格の上に足すだけ。id が無い世界観は飾りなし ----
@@ -208,7 +305,7 @@ window.addEventListener('load', async () => {
     }
     return getComputedStyle(document.querySelector('.page')).backgroundColor;
   };
-  const items = [...document.querySelectorAll('[data-qa="text"]')].filter(e => e.textContent.trim()).map(e => {
+  const items = [...document.querySelectorAll('[data-qa="text"]')].filter(e => e.textContent.trim() && e.getClientRects().length).map(e => {
     const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
     return {text: e.textContent.trim().slice(0, 40), x: r.left, y: r.top, w: r.width, h: r.height,
             color: cs.color, bg: bgOf(e), font_px: parseFloat(cs.fontSize), weight: +cs.fontWeight,
@@ -233,8 +330,12 @@ def slide_html(spec: dict, world: dict, slide: dict, total: int, brand: dict, fo
     latin, _ = font_stack(world["typography"].get("latin", world["typography"]["display"]))
     layout = LAYOUTS.get(slide["layout"], l_typo_headline)
     ctx = {"kicker": {"howto": "How to", "case_study": "Case", "behind_scenes": "Behind",
-                      "roundup": "List", "data_trivia": "Data", "worldview": "Make"}.get(spec["purpose"], spec["purpose"])}
+                      "roundup": "List", "data_trivia": "Data", "worldview": "Works"}.get(spec["purpose"], spec["purpose"])}
     handle = "@" + brand["account"]["handle"]
+    # 下の帯（ハンドル名と枚数）。リール表紙は画面の操作ボタンと重なるので出さない
+    count = f"{slide['n']}/{total}" if total > 1 else ""
+    meta = "" if slide["layout"] == "reel_cover" else (
+        f'<div class="meta" data-qa="text"><span>{esc(handle)}</span><span>{count}</span></div>')
     vars_css = (
         f":root{{--w:{w}px;--h:{h}px;--side:{SIDE_PX}px;"
         f"--safe-top:{spec['format'].get('safe_top_px', 120)}px;--safe-bottom:{spec['format'].get('safe_bottom_px', 120)}px;"
@@ -246,7 +347,7 @@ def slide_html(spec: dict, world: dict, slide: dict, total: int, brand: dict, fo
 {vars_css}{BASE_CSS}{DECOR.get(world['id'], '')}</style></head>
 <body data-display-font="{esc(disp_family)}"><div class="page" data-layout="{esc(slide['layout'])}"><div class="safe">
 {layout(slide, ctx)}
-<div class="meta" data-qa="text"><span>{esc(handle)}</span><span>{slide['n']}/{total}</span></div>
+{meta}
 </div></div>{MEASURE_JS}</body></html>"""
 
 
@@ -280,10 +381,11 @@ def render(spec_path: Path, out_root: Path, chrome: str, font_dir: Path = ROOT /
             dom = chrome_run(chrome, common + ["--dump-dom", url]).stdout
             m = re.search(r'<script id="qa-data" type="application/json">(.*?)</script>', dom, re.S)
             qa = json.loads(html.unescape(m.group(1))) if m else {"items": [], "error": "計測できませんでした"}
-            qa.update({"slide": s["n"], "layout": s["layout"], "size": [w, h]})
+            qa.update({"slide": s["n"], "layout": s["layout"], "size": [w, h],
+                       "has_photo": s["layout"] in PHOTO_LAYOUTS or bool(s.get("asset"))})
             (out / f"{stem}.qa.json").write_text(json.dumps(qa, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"✓ {stem}.png")
-    contact_sheet(out, len(slides), (w, h))
+    contact_sheet(out, len(slides), (w, h), cols=min(4, len(slides)))
     (out / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
     return out
 

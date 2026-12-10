@@ -60,7 +60,7 @@ def all_text(spec: dict) -> str:
     c = spec.get("copy", {})
     parts = [c.get("headline", ""), c.get("cta", {}).get("text", "")]
     for s in c.get("slides", []):
-        parts += [s.get("title", ""), s.get("body", "")]
+        parts += [s.get("title", ""), s.get("body", ""), s.get("label", ""), s.get("meta", ""), s.get("stat", ""), *s.get("items", [])]
     cap = spec.get("caption", {})
     parts += [cap.get("first_line", ""), cap.get("body", "")]
     return "\n".join(parts)
@@ -139,6 +139,24 @@ def check_post_spec(spec: dict, root: Path = ROOT) -> tuple[list[str], list[str]
     return errors, warnings
 
 
+BIO_MAX = 150  # Instagram の紹介文の上限（改行も1字）
+
+
+def check_profile(brand: dict) -> list[str]:
+    prof = brand.get("profile")
+    if not prof:
+        return []
+    errors = []
+    bio = "\n".join(prof["bio"])
+    if len(bio) > BIO_MAX:
+        errors.append(f"profile: 紹介文が{len(bio)}字 > {BIO_MAX}字")
+    text = prof["name"] + "\n" + bio
+    for w in brand["ng_rules"]["words"]:
+        if w in text:
+            errors.append(f"ng_words: プロフィールに「{w}」が含まれている")
+    return errors
+
+
 def check_file(path: Path, root: Path = ROOT) -> Report:
     rep = Report(str(path))
     try:
@@ -157,6 +175,7 @@ def check_file(path: Path, root: Path = ROOT) -> Report:
             share = sum(p["share"] for p in obj["content_pillars"])
             if abs(share - 1) > 0.01:
                 rep.warnings.append(f"content_pillars: share の合計が {share:.2f}（1.0 が目安）")
+            rep.errors += check_profile(obj)
     elif rel.parent.name == "worlds":
         rep.errors += schema_errors(obj, "world.schema.json")
         if not rep.errors and obj["id"] != path.stem:

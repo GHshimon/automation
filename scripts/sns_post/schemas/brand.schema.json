@@ -19,6 +19,30 @@
         "state_at_start": {"type": "object"}
       }
     },
+    "profile": {
+      "type": "object",
+      "description": "Instagram のプロフィール欄の設計。profile.py で確認用画像を作る",
+      "required": ["name", "bio"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"type": "string"},
+        "name": {"type": "string", "maxLength": 30, "description": "名前欄（30字まで。検索にかかる）"},
+        "category": {"type": "string"},
+        "bio": {"type": "array", "items": {"type": "string"}, "description": "紹介文を1行ずつ。合計150字まで（validate.py が数える）"},
+        "link": {"type": "string"},
+        "icon": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "variant": {"enum": ["mark_red", "mark_white", "file"], "description": "file は用意済みの画像（file）を使う"},
+            "file": {"type": "string", "description": "variant が file のときの画像（scripts/sns_post からの相対パス）"},
+            "note": {"type": "string"},
+            "mark": {"type": "string", "description": "アイコンの文字（例: ct）"},
+            "sub": {"type": "string", "description": "アイコンの小さな添え字（例: 365）"}
+          }
+        }
+      }
+    },
     "concept": {
       "type": "object",
       "required": ["one_liner", "promise"],

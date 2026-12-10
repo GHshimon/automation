@@ -6,7 +6,7 @@
 
 検査項目（brand.qa_checks に入っているものだけ実行）:
   safe_zone       文字が上下の安全領域と左右の余白の内側にある
-  grid_crop       1枚目の文字がプロフィールグリッド（3:4 表示）で切れない
+  grid_crop       1枚目の文字がプロフィールグリッド（3:4 表示）で切れない（4:5 は左右、9:16 は上下）
   overflow        文字が箱から横にはみ出していない
   min_font        文字が 24px 以上（スマホで読める大きさ）
   contrast>=4.5   文字と背景のコントラスト比（大きい文字は 3.0 以上）
@@ -84,7 +84,9 @@ def dist_to_segment(p, a, b) -> float:
 def check_text_boxes(qa: dict, fmt: dict, slide_n: int) -> dict[str, list[str]]:
     w, h = fmt["size"]
     top, bottom = fmt.get("safe_top_px", 120), fmt.get("safe_bottom_px", 120)
-    crop = (w - h * 3 / 4) / 2 if fmt.get("ratio") == "4:5" else 0  # 3:4 グリッドで左右が切れる幅
+    # プロフィールグリッドは 3:4 で表示される。4:5 は左右、9:16（リール）は上下が切れる
+    crop = (w - h * 3 / 4) / 2 if fmt.get("ratio") == "4:5" else 0
+    crop_v = (h - w * 4 / 3) / 2 if fmt.get("ratio") == "9:16" else 0
     res: dict[str, list[str]] = {"safe_zone": [], "grid_crop": [], "overflow": [], "min_font": [], "contrast": []}
     for it in qa["items"]:
         label = f"{slide_n}枚目「{it['text'][:12]}」"
@@ -92,6 +94,8 @@ def check_text_boxes(qa: dict, fmt: dict, slide_n: int) -> dict[str, list[str]]:
             res["safe_zone"].append(f"{label} が安全領域の外（x={it['x']:.0f}, y={it['y']:.0f}, h={it['h']:.0f}）")
         if slide_n == 1 and crop and (it["x"] < crop or it["x"] + it["w"] > w - crop):
             res["grid_crop"].append(f"{label} がグリッド表示で切れる")
+        if slide_n == 1 and crop_v and (it["y"] < crop_v or it["y"] + it["h"] > h - crop_v):
+            res["grid_crop"].append(f"{label} がグリッド表示（3:4）で上下が切れる")
         if it.get("overflow"):
             res["overflow"].append(f"{label} が箱から横にはみ出している")
         if it["font_px"] < 24:
@@ -169,8 +173,8 @@ def run(out_dir: Path) -> dict:
         if "palette_in_world" in enabled:
             ratio, msgs = check_palette(out_dir / qa_file.name.replace(".qa.json", ".png"), world)
             slide["off_palette"] = round(ratio, 4)
-            if qa["layout"] == "photo_band":
-                report["warnings"] += [f"{n}枚目（写真）: {m}" for m in msgs]  # 写真は色が自由なので警告にとどめる
+            if qa.get("has_photo") or qa["layout"] == "photo_band":
+                report["warnings"] += [f"{n}枚目（写真・作品）: {m}" for m in msgs]  # 作品・写真の色は変えないので警告にとどめる
             else:
                 report["errors"] += [f"{n}枚目: {m}" for m in msgs]
         report["slides"].append(slide)

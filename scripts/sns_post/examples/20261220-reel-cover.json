@@ -1,0 +1,66 @@
+{
+  "id": "20261220-reel-cover",
+  "brand": "craft.tech365",
+  "status": "planned",
+  "brief": "動画作品（リール）の表紙。背景は動画の1コマ、文字はグリッドで切れない中央に置く（型のサンプル。画像は仮）",
+  "purpose": "worldview",
+  "pillar": "works",
+  "audience": "映像・展示演出を外注したい企業・店舗の担当者",
+  "platform": "instagram_reel",
+  "format": {
+    "ratio": "9:16",
+    "size": [
+      1080,
+      1920
+    ],
+    "safe_top_px": 220,
+    "safe_bottom_px": 420
+  },
+  "structure": {
+    "pattern": "single",
+    "slides": 1
+  },
+  "copy": {
+    "hook_type": "visual",
+    "headline": "光の柱のインスタレーション",
+    "text_budget": {
+      "headline": 20,
+      "body_per_slide": 60
+    },
+    "slides": [
+      {
+        "n": 1,
+        "layout": "reel_cover",
+        "label": "Works 02",
+        "title": "光の柱の\nインスタレーション",
+        "meta": "展示映像 / 2026",
+        "asset": "assets/samples/installation-still.png"
+      }
+    ],
+    "cta": {
+      "action": "profile",
+      "text": "ほかの作品はプロフィールから"
+    }
+  },
+  "world": {
+    "preset": "swiss_grid",
+    "twist": [],
+    "mascot": false
+  },
+  "caption": {
+    "first_line": "光の柱が呼吸するように明滅する展示です（サンプル）",
+    "body": "制作のご相談はDMへ。",
+    "hashtags": [
+      "インスタレーション",
+      "映像制作",
+      "作品"
+    ]
+  },
+  "kpi": [
+    "profile_visits",
+    "saves"
+  ],
+  "qa": {
+    "result": "pending"
+  }
+}

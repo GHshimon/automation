@@ -172,8 +172,10 @@
             "myth",
             "unexpected_combo",
             "empathy",
-            "before_after"
-          ]
+            "before_after",
+            "visual"
+          ],
+          "description": "visual は作品そのものを掴みにする（文字の掴みを使わない）"
         },
         "headline": {
           "type": "string",
@@ -209,13 +211,33 @@
               },
               "layout": {
                 "type": "string",
-                "description": "図鑑の1枚型 id（typo_headline など）"
+                "description": "図鑑の1枚型 id（typo_headline, photo_band, numbered_list, checklist, work_single, case_cover, case_point, tag_list, stat_result, cta_contact, reel_cover）"
               },
               "title": {
                 "type": "string"
               },
               "body": {
                 "type": "string"
+              },
+              "label": {
+                "type": "string",
+                "description": "小見出し（例: 課題・作ったもの・使った技術・結果、CASE 01）"
+              },
+              "meta": {
+                "type": "string",
+                "description": "作品の添え書き（例: 映像インスタレーション / 2026 / TouchDesigner）"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 12,
+                "description": "タグ・できることの列挙"
+              },
+              "stat": {
+                "type": "string",
+                "description": "結果の大きな数字（例: 3日、2.4倍）。検証済みの数字だけ"
               },
               "asset": {
                 "type": "string",
