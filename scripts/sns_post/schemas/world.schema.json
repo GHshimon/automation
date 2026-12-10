@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "world.schema.json",
+  "title": "世界観（テイスト）定義",
+  "description": "SNS投稿デザイン図鑑の世界観1つ分。taste_apply 工程とQAのパレット検査がこれを読む",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "axis",
+    "description",
+    "palette",
+    "typography",
+    "composition",
+    "params",
+    "fit",
+    "prompt"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "axis": {
+      "enum": [
+        "media",
+        "era",
+        "region",
+        "illustration",
+        "genre",
+        "movement",
+        "general"
+      ],
+      "description": "図鑑の6軸＋general"
+    },
+    "description": {
+      "type": "string"
+    },
+    "palette": {
+      "type": "object",
+      "required": [
+        "base",
+        "ink",
+        "accent"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/hex"
+        },
+        "ink": {
+          "$ref": "#/$defs/hex"
+        },
+        "accent": {
+          "$ref": "#/$defs/hex"
+        },
+        "sub": {
+          "$ref": "#/$defs/hex"
+        },
+        "ratio": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 4,
+          "description": "base:ink:accent(:sub) の面積比"
+        },
+        "tolerance_delta_e": {
+          "type": "number",
+          "minimum": 0,
+          "default": 12,
+          "description": "QAでパレット内とみなす色差"
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": [
+        "display",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "latin": {
+          "type": "string"
+        }
+      }
+    },
+    "composition": {
+      "type": "string",
+      "description": "骨格の指示（例: 厳格なグリッド、巨大な数字）"
+    },
+    "params": {
+      "type": "object",
+      "required": [
+        "saturation",
+        "contrast",
+        "ornament",
+        "uniqueness"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "saturation": {
+          "$ref": "#/$defs/scale"
+        },
+        "contrast": {
+          "$ref": "#/$defs/scale"
+        },
+        "ornament": {
+          "$ref": "#/$defs/scale"
+        },
+        "uniqueness": {
+          "$ref": "#/$defs/scale"
+        }
+      }
+    },
+    "fit": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "trust",
+          "friendly",
+          "aspire",
+          "future"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "texture": {
+      "type": "string"
+    },
+    "imagery": {
+      "type": "string"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "画像生成用の英語プロンプト断片"
+    },
+    "avoid": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "使わない固有名・要素（作家名・スタジオ名など）"
+    },
+    "image_treatment": {
+      "enum": [
+        "none",
+        "duotone",
+        "tritone"
+      ],
+      "default": "none",
+      "description": "生成画像をパレットに寄せる既定の処理（duotone=ink→base、tritone=ink→accent→base）"
+    },
+    "image_prompt": {
+      "type": "string",
+      "description": "素材画像（写真・イラスト）の生成用の英語指示。prompt は投稿全体のデザイン用、こちらは枠に入れる画像用"
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "scale": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    }
+  }
+}
